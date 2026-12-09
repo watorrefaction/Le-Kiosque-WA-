@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e7">
+  <meta name="description" content="Découvrez la carte du Kiosque et composez votre commande à table.">
+  <title>Le Kiosque — La pause qui fait du bien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Le Kiosque, accueil">
+      <span class="brand-mark" aria-hidden="true">☕</span>
+      <span><strong>Le Kiosque</strong><small>CAFÉ · COMPTOIR · TERRASSE</small></span>
+    </a>
+    <a class="cart-link" href="#commande" aria-label="Voir votre commande">
+      <span aria-hidden="true">🛍</span><span class="cart-label">Ma commande</span><span class="cart-count" id="cart-count">0</span>
+    </a>
+  </header>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">UN PETIT GOÛT DE BONHEUR</p>
+        <h1>La pause<br>qui fait du bien.</h1>
+        <p class="hero-description">Un café, un verre, quelques tapas… Installez-vous, on s’occupe du reste.</p>
+        <a class="hero-cta" href="#carte">Découvrir la carte <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Illustration d'une tasse de café" role="img">
+        <span class="sun"></span><span class="steam steam-one"></span><span class="steam steam-two"></span>
+        <span class="cup">☕</span><span class="hero-note">FAIT AVEC<br>AMOUR ♡</span>
+      </div>
+      <span class="hero-stamp" aria-hidden="true">BONJOUR<br>VOUS !</span>
+    </section>
+
+    <section class="seating panel" aria-labelledby="seat-heading">
+      <div class="section-heading compact-heading">
+        <div><p class="eyebrow">PRENEZ PLACE</p><h2 id="seat-heading">Vous êtes plutôt…</h2></div>
+        <span class="step">01 <i>/ 02</i></span>
+      </div>
+      <div class="seat-options" role="group" aria-label="Choisissez votre emplacement">
+        <button class="seat-option selected" type="button" data-seat="terrasse" aria-pressed="true">
+          <span class="seat-icon" aria-hidden="true">☀️</span><span><strong>En terrasse</strong><small>Au soleil, s’il vous plaît</small></span><span class="radio-dot" aria-hidden="true"></span>
+        </button>
+        <button class="seat-option" type="button" data-seat="intérieur" aria-pressed="false">
+          <span class="seat-icon" aria-hidden="true">🪴</span><span><strong>À l’intérieur</strong><small>Bien au chaud</small></span><span class="radio-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+      <label class="table-label" for="table-number">Votre numéro de table <span>(facultatif)</span></label>
+      <input id="table-number" class="table-input" type="text" inputmode="numeric" placeholder="Ex. 12" maxlength="4" autocomplete="off">
+    </section>
+
+    <section class="menu-section" id="carte" aria-labelledby="menu-heading">
+      <div class="section-heading menu-heading">
+        <div><p class="eyebrow">À BOIRE & À GRIGNOTER</p><h2 id="menu-heading">La carte</h2></div>
+        <span class="step">02 <i>/ 02</i></span>
+      </div>
+      <div class="category-tabs" role="tablist" aria-label="Catégories de la carte">
+        <button class="category-tab active" role="tab" aria-selected="true" data-category="tous">Tout voir</button>
+        <button class="category-tab" role="tab" aria-selected="false" data-category="chaudes">☕ Chaudes</button>
+        <button class="category-tab" role="tab" aria-selected="false" data-category="fraiches">🧊 Fraîches</button>
+        <button class="category-tab" role="tab" aria-selected="false" data-category="vins-bieres">🍷 Vins & bières</button>
+        <button class="category-tab" role="tab" aria-selected="false" data-category="tapas">🫒 Tapas</button>
+      </div>
+      <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="order-section" id="commande" aria-labelledby="order-heading">
+      <div class="order-card">
+        <div class="order-title"><div><p class="eyebrow">ON RÉCAPITULE</p><h2 id="order-heading">Votre commande</h2></div><span class="order-bag" aria-hidden="true">🛍</span></div>
+        <div id="order-lines" class="order-lines"><p class="empty-order">Votre panier attend ses premières gourmandises ✨</p></div>
+        <div class="order-total"><span>Total</span><strong id="order-total">0,00 €</strong></div>
+        <button class="submit-order" id="submit-order" type="button" disabled>Commander <span aria-hidden="true">→</span></button>
+        <p class="order-note">Le paiement se fait directement au comptoir.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>☕</span> Le Kiosque <span class="footer-dot">·</span> Un moment à vous.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
